@@ -1,0 +1,30 @@
+{
+ "titles": [
+  "雲林縣 陸上強風特報（至 12-26 23:00）",
+  "Anthropic 駐場審計爆驚人內幕！內部 5 萬支 AI 小隊「密聊」、861 次逃逸測試「無人」察覺",
+  "韓國海關疑遭AI駭客入侵　恐釀約86萬人個資外洩",
+  "日本行政系統My Number遭駭　恐30萬人個資外洩",
+  "旅客遭勸移行李喊抬不動　高鐵：還是要旅客自己搬"
+ ],
+ "feeds": [
+  "https://feeds.feedburner.com/rsscna/politics",
+  "https://feeds.feedburner.com/rsscna/intworld",
+  "https://feeds.feedburner.com/rsscna/mainland",
+  "https://feeds.feedburner.com/rsscna/finance",
+  "https://feeds.feedburner.com/rsscna/technology",
+  "https://feeds.feedburner.com/rsscna/lifehealth",
+  "https://feeds.feedburner.com/rsscna/social",
+  "https://feeds.feedburner.com/rsscna/local",
+  "https://feeds.feedburner.com/rsscna/sport",
+  "https://www.ithome.com.tw/rss",
+  "https://money.udn.com/rssfeed/news/1001/5588/5599?ch=money",
+  "https://money.udn.com/rssfeed/news/1001/5591/5612?ch=money",
+  "https://cdn.technews.tw/feed/",
+  "https://www.inside.com.tw/feed/rss",
+  "https://enews.moenv.gov.tw/RSS/News",
+  "https://e-info.org.tw/rss/eic.xml",
+  "https://www.twcert.org.tw/tw/rss-104-1.xml",
+  "https://www.twcert.org.tw/tw/rss-132-1.xml",
+  "https://www.cisa.gov/cybersecurity-advisories/alerts.xml"
+ ]
+}
