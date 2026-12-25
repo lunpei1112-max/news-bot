@@ -17,6 +17,7 @@ jobs:
         env:
           SESSION_MNEMONIC: ${{ secrets.SESSION_MNEMONIC }}
           SESSION_RECIPIENT: ${{ secrets.SESSION_RECIPIENT }}
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
       - name: 儲存已推送紀錄
         run: |
           git config user.name "news-bot"
