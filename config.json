@@ -1,0 +1,72 @@
+{
+  "maxPerRun": 12,
+  "maxAgeHours": 24,
+  "feeds": [
+    "https://feeds.feedburner.com/rsscna/politics",
+    "https://feeds.feedburner.com/rsscna/intworld",
+    "https://feeds.feedburner.com/rsscna/mainland",
+    "https://feeds.feedburner.com/rsscna/finance",
+    "https://feeds.feedburner.com/rsscna/technology",
+    "https://feeds.feedburner.com/rsscna/lifehealth",
+    "https://feeds.feedburner.com/rsscna/social",
+    "https://feeds.feedburner.com/rsscna/local",
+    "https://feeds.feedburner.com/rsscna/sport",
+    "https://www.ithome.com.tw/rss"
+  ],
+  "topics": {
+    "資安": [
+      "資安",
+      "駭客",
+      "勒索軟體",
+      "漏洞",
+      "網路攻擊",
+      "個資外洩"
+    ],
+    "AI": [
+      "AI",
+      "人工智慧",
+      "生成式",
+      "大型語言模型"
+    ],
+    "淨零": [
+      "淨零",
+      "碳費",
+      "碳權",
+      "碳盤查",
+      "減碳",
+      "CBAM"
+    ],
+    "防災": [
+      "地震",
+      "颱風",
+      "海嘯",
+      "豪雨特報"
+    ],
+    "政治兩岸歐盟": [
+      "兩岸",
+      "歐盟",
+      "陸委會",
+      "國台辦",
+      "共軍",
+      "總統府",
+      "行政院",
+      "立院"
+    ],
+    "體育": [
+      "中華隊",
+      "中職",
+      "MLB",
+      "大谷",
+      "經典賽",
+      "奧運",
+      "亞運",
+      "世界盃",
+      "世界棒球"
+    ]
+  },
+  "weather": {
+    "name": "雲林斗六",
+    "latitude": 23.71,
+    "longitude": 120.54
+  }
+}

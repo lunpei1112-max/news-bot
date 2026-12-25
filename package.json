@@ -1,0 +1,11 @@
+{
+  "name": "news-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "bun run src.js", "dry": "bun run src.js --dry-run" },
+  "dependencies": {
+    "@session.js/client": "latest",
+    "@session.js/keypair": "latest",
+    "@session.js/mnemonic": "latest"
+  }
+}
