@@ -1,4 +1,5 @@
 {
+  "version": "1.2",
   "maxPerRun": 12,
   "maxAgeHours": 24,
   "feeds": [
@@ -11,7 +12,16 @@
     "https://feeds.feedburner.com/rsscna/social",
     "https://feeds.feedburner.com/rsscna/local",
     "https://feeds.feedburner.com/rsscna/sport",
-    "https://www.ithome.com.tw/rss"
+    "https://www.ithome.com.tw/rss",
+    "https://money.udn.com/rssfeed/news/1001/5588/5599?ch=money",
+    "https://money.udn.com/rssfeed/news/1001/5591/5612?ch=money",
+    "https://cdn.technews.tw/feed/",
+    "https://www.inside.com.tw/feed/rss",
+    "https://enews.moenv.gov.tw/RSS/News",
+    "https://e-info.org.tw/rss/eic.xml",
+    "https://www.twcert.org.tw/tw/rss-104-1.xml",
+    "https://www.twcert.org.tw/tw/rss-132-1.xml",
+    "https://www.cisa.gov/cybersecurity-advisories/alerts.xml"
   ],
   "topics": {
     "資安": [
@@ -34,7 +44,11 @@
       "碳權",
       "碳盤查",
       "減碳",
-      "CBAM"
+      "CBAM",
+      "氣候變遷",
+      "氣候法",
+      "溫室氣體",
+      "碳足跡"
     ],
     "防災": [
       "地震",
@@ -62,11 +76,70 @@
       "亞運",
       "世界盃",
       "世界棒球"
+    ],
+    "重大": [
+      "大火",
+      "爆炸",
+      "氣爆",
+      "墜機",
+      "墜毀",
+      "列車出軌",
+      "土石流",
+      "重大車禍",
+      "連環車禍",
+      "停班",
+      "停課",
+      "停電",
+      "停水",
+      "食安",
+      "食物中毒",
+      "疫情",
+      "共機",
+      "共艦",
+      "軍演",
+      "飛彈",
+      "海纜",
+      "斷纜",
+      "大法官",
+      "憲法法庭",
+      "罷免",
+      "大選",
+      "央行",
+      "利率",
+      "台股重挫",
+      "台股暴跌",
+      "台股崩"
+    ],
+    "鐵路": [
+      "高鐵",
+      "台鐵",
+      "臺鐵"
     ]
   },
   "weather": {
     "name": "雲林斗六",
-    "latitude": 23.71,
-    "longitude": 120.54
-  }
+    "county": "雲林縣",
+    "town": "斗六市",
+    "forecastId": "F-D0047-025"
+  },
+  "domestic": {
+    "topics": [
+      "重大",
+      "鐵路"
+    ],
+    "feeds": [
+      "https://feeds.feedburner.com/rsscna/politics",
+      "https://feeds.feedburner.com/rsscna/finance",
+      "https://feeds.feedburner.com/rsscna/technology",
+      "https://feeds.feedburner.com/rsscna/lifehealth",
+      "https://feeds.feedburner.com/rsscna/social",
+      "https://feeds.feedburner.com/rsscna/local"
+    ]
+  },
+  "always": {
+    "https://www.twcert.org.tw/tw/rss-104-1.xml": "資安警訊",
+    "https://www.twcert.org.tw/tw/rss-132-1.xml": "漏洞公告",
+    "https://www.cisa.gov/cybersecurity-advisories/alerts.xml": "CISA警示"
+  },
+  "cwaAlerts": true
 }
