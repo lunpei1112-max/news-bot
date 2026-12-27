@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "maxPerRun": 12,
   "maxAgeHours": 24,
   "feeds": [
@@ -75,7 +75,21 @@
       "奧運",
       "亞運",
       "世界盃",
-      "世界棒球"
+      "世界棒球",
+      "NBA",
+      "TPBL",
+      "PLG",
+      "HBL",
+      "棒球賽",
+      "籃球",
+      "羽球",
+      "桌球",
+      "網球",
+      "世錦賽",
+      "公開賽",
+      "金牌",
+      "奪冠",
+      "冠軍"
     ],
     "重大": [
       "大火",
@@ -108,12 +122,39 @@
       "利率",
       "台股重挫",
       "台股暴跌",
-      "台股崩"
+      "台股崩",
+      "起火",
+      "火警",
+      "車禍"
     ],
     "鐵路": [
       "高鐵",
       "台鐵",
       "臺鐵"
+    ],
+    "國安": [
+      "中共",
+      "解放軍",
+      "國安局",
+      "海警"
+    ],
+    "節慶": [
+      "跨年",
+      "煙火",
+      "燈會",
+      "燈節",
+      "耶誕",
+      "聖誕",
+      "春節",
+      "過年",
+      "元宵",
+      "清明連假",
+      "端午",
+      "中秋",
+      "國慶",
+      "嘉年華",
+      "遶境",
+      "節慶"
     ]
   },
   "weather": {
@@ -125,7 +166,8 @@
   "domestic": {
     "topics": [
       "重大",
-      "鐵路"
+      "鐵路",
+      "節慶"
     ],
     "feeds": [
       "https://feeds.feedburner.com/rsscna/politics",
@@ -141,5 +183,14 @@
     "https://www.twcert.org.tw/tw/rss-132-1.xml": "漏洞公告",
     "https://www.cisa.gov/cybersecurity-advisories/alerts.xml": "CISA警示"
   },
-  "cwaAlerts": true
+  "cwaAlerts": true,
+  "only": {
+    "體育": [
+      "https://feeds.feedburner.com/rsscna/sport"
+    ]
+  },
+  "limit": {
+    "體育": 5,
+    "節慶": 5
+  }
 }

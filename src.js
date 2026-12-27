@@ -27,7 +27,8 @@ export const parseFeed = xml => [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/g)]
 // 英文關鍵字要整個字相符，避免 AI 配到 TAIWAN
 const hit = (title, word) => /^[A-Za-z]+$/.test(word)
   ? new RegExp(`(?<![A-Za-z])${word}(?![A-Za-z])`).test(title)
-  : title.includes(word)
+  // 「國軍演訓」不是軍演
+  : title.replaceAll('演訓', ' ').includes(word)
 
 export const matchTopics = (title, topics) =>
   Object.keys(topics).filter(t => topics[t].some(w => hit(title, w)))
@@ -54,7 +55,9 @@ export function pick(items, seen, config, now = Date.now(), sentTitles = []) {
       if (fixed) return { ...n, topics: [fixed] }
       return { ...n, topics: matchTopics(n.title, config.topics)
         // 「重大」「鐵路」只看國內分類，避免國外事故混入
-        .filter(t => !config.domestic?.topics.includes(t) || config.domestic.feeds.includes(n.feed)) }
+        .filter(t => !config.domestic?.topics.includes(t) || config.domestic.feeds.includes(n.feed))
+        // only：這些分類只看指定來源
+        .filter(t => config.only?.[t]?.includes(n.feed) ?? true) }
     })
     // 氣象警報優先，其次依時間
     .sort((a, b) => !!b.alert - !!a.alert || a.time - b.time)
@@ -68,6 +71,18 @@ export function pick(items, seen, config, now = Date.now(), sentTitles = []) {
       done.add(key)
       return true
     })
+}
+
+// 分類上限：只屬於受限分類的新聞，每次只留最新幾則，其餘記為已讀
+export function cap(list, limit = {}) {
+  const count = {}
+  const drop = new Set([...list].sort((a, b) => b.time - a.time).filter(n => {
+    if (!n.topics.every(t => t in limit)) return false
+    if (n.topics.every(t => (count[t] ?? 0) >= limit[t])) return true
+    n.topics.forEach(t => count[t] = (count[t] ?? 0) + 1)
+    return false
+  }))
+  return { keep: list.filter(n => !drop.has(n)), drop: [...drop] }
 }
 
 const SOURCES = {
@@ -185,6 +200,17 @@ export async function weather(config, now = Date.now()) {
   return [`【${config.name}天氣】`, part(obs, '實測'), part(forecast, '預報'), '資料來源：中央氣象署'].join('\n')
 }
 
+// Session 節點偶爾連不上，失敗就重試
+export async function retry(fn, times = 3, wait = 10000) {
+  for (let i = 1; ; i++) {
+    try { return await fn() } catch (e) {
+      if (i >= times) throw e
+      console.warn(`傳送失敗，第 ${i} 次重試`, e.message)
+      await new Promise(r => setTimeout(r, wait))
+    }
+  }
+}
+
 async function send(text) {
   const { SESSION_MNEMONIC: mnemonic, SESSION_RECIPIENT: to } = process.env
   if (!mnemonic || !to) throw new Error('缺少 SESSION_MNEMONIC 或 SESSION_RECIPIENT')
@@ -192,7 +218,7 @@ async function send(text) {
   await ready
   const session = new Session()
   session.setMnemonic(mnemonic, '新聞通知')
-  for (const part of split(text)) await session.sendMessage({ to, text: part })
+  for (const part of split(text)) await retry(() => session.sendMessage({ to, text: part }))
 }
 
 async function main() {
@@ -224,16 +250,18 @@ async function main() {
     .filter(n => n.feed === u && !seen.includes(n.link))
     .sort((a, b) => b.time - a.time).slice(2).map(n => n.link))
 
-  const matched = pick([...warnings, ...items], [...(seen ?? []), ...skipped], config, Date.now(), state.titles)
+  const picked = pick([...warnings, ...items], [...(seen ?? []), ...skipped], config, Date.now(), state.titles)
+  const { keep: matched, drop } = seen ? cap(picked, config.limit) : { keep: picked, drop: [] }
   // 第一次執行只送啟動訊息，避免一次灌入大量舊聞
   const batch = seen ? matched.slice(0, config.maxPerRun) : matched
   const news = !seen ? '新聞通知已啟動，之後有關鍵字新聞會傳到這裡。' : batch.length ? format(batch) : ''
   // 天氣和新聞合併成一則，避免通知加倍
-  const text = [report, news].filter(Boolean).join('\n\n')
+  const body = [report, news].filter(Boolean).join('\n\n')
+  const text = body && `${body}\n\nnews-bot v${config.version}`
 
   if (DRY) return console.log(text || '沒有新的關鍵字新聞')
   if (text) await send(text)
-  const next = [...(seen ?? []), ...skipped, ...batch.map(n => n.key ?? n.link)].slice(-5000)
+  const next = [...(seen ?? []), ...skipped, ...[...drop, ...batch].map(n => n.key ?? n.link)].slice(-5000)
   if (items.length) {
     await writeFile(SEEN_FILE, JSON.stringify(next, null, 1) + '\n')
     results.forEach((r, i) => r.status === 'fulfilled' && known.add(config.feeds[i]))
